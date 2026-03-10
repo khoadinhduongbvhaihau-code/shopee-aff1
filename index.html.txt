@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Ð?i link Shopee Affiliate</title>
+
+<style>
+
+body{
+font-family: Arial;
+background:#f2f4fb;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+}
+
+.box{
+width:520px;
+background:white;
+padding:30px;
+border-radius:16px;
+box-shadow:0 10px 30px rgba(0,0,0,0.1);
+}
+
+h2{
+margin-bottom:20px;
+}
+
+input{
+width:100%;
+padding:14px;
+border-radius:10px;
+border:1px solid #ddd;
+margin-bottom:15px;
+font-size:15px;
+}
+
+button{
+padding:12px 18px;
+border:none;
+border-radius:10px;
+margin-right:8px;
+cursor:pointer;
+}
+
+.main{
+background:linear-gradient(90deg,#5f6fff,#2e3ecf);
+color:white;
+}
+
+.result{
+margin-top:20px;
+padding:12px;
+border:1px dashed #ccc;
+border-radius:10px;
+word-break:break-all;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="box">
+
+<h2>Ð?i link Shopee Affiliate</h2>
+
+<input id="linkInput" placeholder="Dán link Shopee vào dây">
+
+<button onclick="paste()">Dán</button>
+<button class="main" onclick="convert()">T?o link Affiliate</button>
+<button onclick="copy()">Sao chép</button>
+
+<div class="result" id="result">
+K?t qu? hi?n th? ? dây...
+</div>
+
+</div>
+
+<script>
+
+const affiliateID="17370180205";
+
+function convert(){
+
+let link=document.getElementById("linkInput").value;
+
+if(link==""){
+alert("Hãy nh?p link Shopee");
+return;
+}
+
+let aff=link+(link.includes("?")?"&":"?")+"smtt="+affiliateID;
+
+document.getElementById("result").innerText=aff;
+
+}
+
+async function paste(){
+let text=await navigator.clipboard.readText();
+document.getElementById("linkInput").value=text;
+}
+
+function copy(){
+
+let text=document.getElementById("result").innerText;
+
+navigator.clipboard.writeText(text);
+
+alert("Ðã sao chép");
+
+}
+
+</script>
+
+</body>
+</html>
